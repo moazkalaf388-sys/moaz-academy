@@ -535,32 +535,14 @@ function qzForm() {
 
 function qzResult() {
     const exam = qzExam();
-    const a = qzAns();
     const r = QZ_STATE.result;
     let html = '<div class="qz-card">' +
         '<div class="qz-done">' + qzEsc(exam.label) + ' — خلص الامتحان</div>' +
         '<div class="qz-score">' + r.total + ' من ' + r.max + '</div>' +
-        '<div class="qz-sub">اختيار من متعدد ' + r.mcqMarks + '/' + (exam.mcq.length * EXAM_BANK.marks.mcq) +
-        ' · صح وغلط ' + r.tfMarks + '/' + (exam.tf.length * EXAM_BANK.marks.tf) +
-        ' · أكمل ' + r.fillMarks + '/' + (exam.fill.length * EXAM_BANK.marks.fill) + '</div>';
-    html += '<div class="qz-sec"><div class="qz-sec-title">تصحيح الاختيار من متعدد</div>';
-    exam.mcq.forEach((item, i) => {
-        const ok = a.mcq[i] === item.ans;
-        html += '<div class="qz-ans ' + (ok ? 'ok' : 'bad') + '">' + (i + 1) + '- ' + (ok ? '✓' : '✗') + ' ' + qzEsc(item.opts[item.ans]) + '</div>';
-    });
-    html += '</div><div class="qz-sec"><div class="qz-sec-title">تصحيح صح وغلط</div>';
-    exam.tf.forEach((item, i) => {
-        const ok = qzHas(a.tf[i]) && Boolean(a.tf[i]) === item.ans;
-        html += '<div class="qz-ans ' + (ok ? 'ok' : 'bad') + '">' + (i + 1) + '- ' + (ok ? '✓' : '✗') + ' ' + (item.ans ? 'صح' : 'غلط') + '</div>';
-    });
-    html += '</div><div class="qz-sec"><div class="qz-sec-title">تصحيح أكمل</div>';
-    exam.fill.forEach((item, i) => {
-        const ok = a.fill[i] === item.ans;
-        html += '<div class="qz-ans ' + (ok ? 'ok' : 'bad') + '">' + (i + 1) + '- ' + (ok ? '✓' : '✗') + ' ' + qzEsc(item.opts[item.ans]) + '</div>';
-    });
-    html += '</div>';
+        '<p class="qz-lead">درجتك اتحسبت واتبعتت لمستر معاذ.</p>' +
+        '<p class="qz-note">التصحيح مش بيظهر هنا — مستر معاذ هو اللي بيبعت التصحيح.</p>';
     html += qzSendLine();
-    html += '<button class="btn ghost" id="qz-again">امتحن تاني</button></div>';
+    html += '</div>';
     return html;
 }
 
@@ -573,6 +555,31 @@ function qzStudent() {
     return null;
 }
 
+function qzCorrectionText() {
+    const exam = qzExam();
+    const a = qzAns();
+    const lines = [];
+    lines.push('— اختيار من متعدد —');
+    exam.mcq.forEach((item, i) => {
+        const given = a.mcq[i];
+        const ok = given === item.ans;
+        lines.push((i + 1) + ') ' + (ok ? 'صح' : 'غلط') + ' | إجابته: ' + (given === undefined ? 'مفيش' : item.opts[given]) + ' | الصح: ' + item.opts[item.ans]);
+    });
+    lines.push('— صح وغلط —');
+    exam.tf.forEach((item, i) => {
+        const given = a.tf[i];
+        const ok = qzHas(given) && Boolean(given) === item.ans;
+        lines.push((i + 1) + ') ' + (ok ? 'صح' : 'غلط') + ' | إجابته: ' + (qzHas(given) ? (Boolean(given) ? 'صح' : 'غلط') : 'مفيش') + ' | الصح: ' + (item.ans ? 'صح' : 'غلط'));
+    });
+    lines.push('— أكمل —');
+    exam.fill.forEach((item, i) => {
+        const given = a.fill[i];
+        const ok = given === item.ans;
+        lines.push((i + 1) + ') ' + (ok ? 'صح' : 'غلط') + ' | إجابته: ' + (given === undefined ? 'مفيش' : item.opts[given]) + ' | الصح: ' + item.opts[item.ans]);
+    });
+    return lines.join('\n');
+}
+
 async function qzSendResult() {
     const exam = qzExam();
     const r = QZ_STATE.result;
@@ -582,6 +589,13 @@ async function qzSendResult() {
     const phone = st && st.phone ? st.phone : '';
     QZ_SEND.state = 'sending';
     qzPaint();
+    const body = 'الاسم: ' + name + '\nالرقم: ' + phone + '\nالامتحان: ' + exam.label +
+        '\nالدرجة: ' + r.total + ' من ' + r.max +
+        '\nاختيار من متعدد: ' + r.mcqMarks + '/' + (exam.mcq.length * EXAM_BANK.marks.mcq) +
+        '\nصح وغلط: ' + r.tfMarks + '/' + (exam.tf.length * EXAM_BANK.marks.tf) +
+        '\nأكمل: ' + r.fillMarks + '/' + (exam.fill.length * EXAM_BANK.marks.fill) +
+        '\nالوقت: ' + new Date().toLocaleString('ar-EG') +
+        '\n\nالتصحيح الكامل:\n' + qzCorrectionText();
     try {
         const response = await fetch(CONFIG.formEndpoint, {
             method: 'POST',
@@ -591,11 +605,7 @@ async function qzSendResult() {
                 subject: 'نتيجة امتحان — ' + name + ' — ' + exam.label,
                 name: name,
                 phone: phone,
-                message: 'الاسم: ' + name + '\nالرقم: ' + phone + '\nالامتحان: ' + exam.label + '\nالدرجة: ' + r.total + ' من ' + r.max +
-                    '\nاختيار من متعدد: ' + r.mcqMarks + '/' + (exam.mcq.length * EXAM_BANK.marks.mcq) +
-                    '\nصح وغلط: ' + r.tfMarks + '/' + (exam.tf.length * EXAM_BANK.marks.tf) +
-                    '\nأكمل: ' + r.fillMarks + '/' + (exam.fill.length * EXAM_BANK.marks.fill) +
-                    '\nالوقت: ' + new Date().toLocaleString('ar-EG'),
+                message: body,
                 from_name: 'Moaz Academy',
             }),
         });
@@ -610,7 +620,7 @@ async function qzSendResult() {
 
 function qzSendLine() {
     if (QZ_SEND.state === 'sending') return '<p class="qz-note">بيتبعت النتيجة لمستر معاذ...</p>';
-    if (QZ_SEND.state === 'sent') return '<p class="qz-sent">النتيجة وصلت لمستر معاذ ✓</p>';
+    if (QZ_SEND.state === 'sent') return '<p class="qz-sent">النتيجة والتصحيح وصلوا لمستر معاذ ✓</p>';
     if (QZ_SEND.state === 'failed') return '<p class="qz-failed">النتيجة مش وصلت لمستر معاذ (مشكلة في الاتصال). جرّب تبعتها له على واتساب.</p>';
     return '';
 }
