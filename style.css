@@ -553,3 +553,5 @@ textarea.json {
 .qz-chip{border:1px solid #e2dbd1;background:#faf8f4;color:#3d3733;font-family:inherit;font-size:14px;padding:10px 14px;border-radius:999px;cursor:pointer;line-height:1.6}
 .qz-chip.on{background:#4f8b7d;border-color:#4f8b7d;color:#fff;font-weight:700}
 .qz-chips-tf .qz-chip{min-width:88px;text-align:center}
+.qz-sent{font-size:13.5px;color:#2f7a5f;font-weight:700;margin:10px 0 0}
+.qz-failed{font-size:13.5px;color:#b4483c;font-weight:700;margin:10px 0 0}
