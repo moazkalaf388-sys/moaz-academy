@@ -1,3 +1,32 @@
 {
-  "rows": []
+  "rows": [
+    {
+      "grade": "p2",
+      "section": "reviews",
+      "title": "مراجعة ICT - تانية إعدادي - الترم الأول (نسخة منسقة للطباعة)",
+      "body": "١٢ صفحة فيها كل أسئلة مذكرة المراجعة اللي في الصورة، منسقة على ورق أبيض جاهزة للطبع. الإجابات الصحيحة عليها علامة ✓.",
+      "url": "https://moazkalaf388-sys.github.io/moaz-academy/files/p2-term1-revision-sheet.pdf"
+    },
+    {
+      "grade": "p2",
+      "section": "reviews",
+      "title": "ملخص المراجعة - تانية إعدادي - الترم الأول",
+      "body": "صفحتين ملخص سريع: البيانات الضخمة، الذكاء الاصطناعي، إنترنت الأشياء، الأمن السيبراني، HTML وCSS، وUI/UX.",
+      "url": "https://moazkalaf388-sys.github.io/moaz-academy/files/p2-term1-summary.pdf"
+    },
+    {
+      "grade": "p2",
+      "section": "exam",
+      "title": "امتحان تجريبي - تانية إعدادي - الترم الأول",
+      "body": "امتحان على شكل امتحان الوزارة: اختيار من متعدد، صواب وخطأ، أكمل، توصيل، وأسئلة مقالية. الدرجة ٥٠ وزمن الإجابة ساعة.",
+      "url": "https://moazkalaf388-sys.github.io/moaz-academy/files/p2-term1-exam.pdf"
+    },
+    {
+      "grade": "p2",
+      "section": "exam",
+      "title": "نموذج إجابة الامتحان التجريبي - تانية إعدادي - الترم الأول",
+      "body": "الإجابات النموذجية للامتحان في ملف منفصل، عشان تحل الأول وبعدين تصحح لنفسك.",
+      "url": "https://moazkalaf388-sys.github.io/moaz-academy/files/p2-term1-exam-key.pdf"
+    }
+  ]
 }

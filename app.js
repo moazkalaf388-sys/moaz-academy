@@ -25,6 +25,7 @@ const SECTIONS = [
     { key: 'activities', label: 'أنشطة', empty: 'لسه مفيش أنشطة في الصف ده.' },
     { key: 'questions', label: 'أسئلة عامة', empty: 'لسه مفيش أسئلة في الصف ده.' },
     { key: 'reviews', label: 'المراجعات', empty: 'لسه مفيش مراجعات في الصف ده.' },
+    { key: 'exam', label: 'امتحان', empty: 'لسه مفيش امتحانات في الصف ده.' },
 ];
 
 const K = {
