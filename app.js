@@ -246,7 +246,7 @@ function renderApp() {
             (g) =>
                 '<button class="grade" data-grade="' + g.key + '" aria-pressed="' + (g.key === grade) + '">' +
                 '<span class="g">' + esc(g.label) + '</span>' +
-                '<span class="m">' + (rowsFor(g.key, 'lessons').length + rowsFor(g.key, 'reviews').length > 0 ? 'فيه محتوى' : 'فيه محتوى') + '</span>' +
+                '<span class="m">' + (state.rows.some((row) => row.grade === g.key) ? 'فيه محتوى' : 'لسه فاضي') + '</span>' +
                 '</button>'
         ).join('') +
         '</div>' +
