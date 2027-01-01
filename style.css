@@ -544,3 +544,12 @@ textarea.json {
 .qz-essay{padding:8px 0;border-bottom:1px dashed #f0ebe3}
 .qz-model{font-size:13.5px;color:#4a433e;line-height:1.9;background:#f7f4ee;border-radius:12px;padding:8px 10px;margin-top:6px}
 @media(max-width:520px){.qz-opts{grid-template-columns:1fr}.qz-clock{position:static;display:inline-block;margin-top:8px}}
+
+/* ---------- نماذج الامتحان (لمس فقط) ---------- */
+.qz-tabs{display:flex;gap:8px;margin:0 0 12px}
+.qz-tab{flex:1;border:1px solid #e6e1d8;background:#fff;color:#4a433e;font-family:inherit;font-size:15px;font-weight:700;padding:12px 10px;border-radius:14px;cursor:pointer}
+.qz-tab.on{background:#4f8b7d;border-color:#4f8b7d;color:#fff}
+.qz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.qz-chip{border:1px solid #e2dbd1;background:#faf8f4;color:#3d3733;font-family:inherit;font-size:14px;padding:10px 14px;border-radius:999px;cursor:pointer;line-height:1.6}
+.qz-chip.on{background:#4f8b7d;border-color:#4f8b7d;color:#fff;font-weight:700}
+.qz-chips-tf .qz-chip{min-width:88px;text-align:center}
