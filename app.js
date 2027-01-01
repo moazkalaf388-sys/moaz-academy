@@ -4,6 +4,8 @@ const CONFIG = {
     name: 'Moaz Academy',
     subtitle: 'أكاديمية معاذ للبرمجة',
     code: '12946M1',
+    ownerCode: 'MOAZ2027',
+    contentEditUrl: 'https://github.com/moazkalaf388-sys/moaz-academy/edit/main/content.json',
     teacher: '201023026215',
     formKey: '614b3e0c-144e-4152-b758-902901a55304',
     formEndpoint: 'https://api.web3forms.com/submit',
@@ -85,6 +87,15 @@ function digits(value) {
 
 function wa(text) {
     return 'https://wa.me/' + CONFIG.teacher + '?text=' + encodeURIComponent(text);
+}
+
+// لينك صورة من جوجل درايف بيتحول للشكل اللي بيعرض جوه <img>.
+function imageUrl(raw) {
+    const url = String(raw || '').trim();
+    if (url === '') return '';
+    const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)([A-Za-z0-9_-]{10,})/);
+    if (drive) return 'https://drive.google.com/thumbnail?id=' + drive[1] + '&sz=w1200';
+    return url;
 }
 
 function studentLink(student) {
@@ -267,10 +278,13 @@ function renderApp() {
 
 function renderRow(row) {
     const body = row.body ? '<p>' + esc(row.body) + '</p>' : '';
+    const image = row.image
+        ? '<img class="shot" src="' + esc(imageUrl(row.image)) + '" alt="' + esc(row.title) + '" loading="lazy" />'
+        : '';
     const link = row.url
         ? '<a class="open" href="' + esc(row.url) + '" target="_blank" rel="noreferrer">افتح من هنا ‹</a>'
         : '';
-    return '<div class="card"><h3>' + esc(row.title) + '</h3>' + body + link + '</div>';
+    return '<div class="card"><h3>' + esc(row.title) + '</h3>' + image + body + link + '</div>';
 }
 
 function lessonKey(row) {
@@ -320,6 +334,7 @@ function renderLessons(rows) {
             '<div class="lesson ' + (done ? 'done ' : '') + (locked ? 'locked' : '') + '">' +
             '<div class="dot">' + (done ? '✓' : locked ? '🔒' : index + 1) + '</div>' +
             '<div class="body"><div class="t">' + esc(row.title) + '</div>' +
+            (row.image ? '<img class="shot" src="' + esc(imageUrl(row.image)) + '" alt="" loading="lazy" />' : '') +
             (row.body ? '<div class="d">' + esc(row.body) + '</div>' : '') +
             '<div class="acts">' +
             (row.url && !locked ? '<a href="' + esc(row.url) + '" target="_blank" rel="noreferrer">شغل الدرس</a>' : '') +
@@ -349,6 +364,7 @@ function renderOwner() {
         '<div class="field"><label>العنوان</label><input id="o-title" /></div>' +
         '<div class="field"><label>الكلام (اختياري)</label><textarea id="o-body" rows="3"></textarea></div>' +
         '<div class="field"><label>اللينك (اختياري)</label><input id="o-url" dir="ltr" /></div>' +
+        '<div class="field"><label>صورة (لينك، اختياري)</label><input id="o-image" dir="ltr" placeholder="https://drive.google.com/file/d/..." /></div>' +
         '<div class="field"><label>المستوى (للدروس بس)</label><input id="o-level" inputmode="numeric" value="1" /></div>' +
         '<button class="btn" id="o-add">أضف</button>' +
         (state.notice ? '<p class="msg ok">' + esc(state.notice) + '</p>' : '') +
@@ -366,9 +382,12 @@ function renderOwner() {
                   )
                   .join('')) +
         '<div class="label">صدّر المحتوى</div>' +
-        '<textarea class="json" id="o-json">' + esc(JSON.stringify(state.rows, null, 2)) + '</textarea>' +
+        '<p class="note">عشان الإضافات توصل لكل الطلبة: اضغط "انسخ المحتوى"، افتح ملف المحتوى على جيت هاب من اللينك تحت، امسح اللي جواه والصق اللي نسخته، واضغط Commit changes. الموقع بيتحدث لوحده في دقيقة تقريبًا.</p>' +
+        '<textarea class="json" id="o-json">' + esc(JSON.stringify({ rows: state.rows }, null, 2)) + '</textarea>' +
         '<div style="height:8px"></div>' +
         '<button class="btn ghost" id="o-copy">انسخ المحتوى</button>' +
+        '<div style="height:8px"></div>' +
+        '<a class="btn plain" style="display:block;text-align:center;text-decoration:none;padding:15px 18px" href="' + esc(CONFIG.contentEditUrl) + '" target="_blank" rel="noreferrer">افتح ملف المحتوى على جيت هاب</a>' +
         '<div style="height:8px"></div>' +
         '<button class="btn plain" id="o-reset">رجّع المحتوى الأصلي</button>' +
         '</div>'
@@ -513,7 +532,7 @@ function bindApp() {
         ownerLink.addEventListener('click', () => {
             const code = window.prompt('كود المدرس');
             if (code === null) return;
-            if (code.trim().toUpperCase().replace(/[\s-]/g, '') !== CONFIG.code) {
+            if (code.trim().toUpperCase().replace(/[\s-]/g, '') !== CONFIG.ownerCode) {
                 window.alert('الكود مش صح.');
                 return;
             }
@@ -542,6 +561,7 @@ function bindOwner() {
             title: title,
             body: document.getElementById('o-body').value.trim(),
             url: document.getElementById('o-url').value.trim(),
+            image: document.getElementById('o-image').value.trim(),
         };
         const level = parseInt(document.getElementById('o-level').value, 10);
         if (row.section === 'lessons' && !Number.isNaN(level)) row.level = level;
