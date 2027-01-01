@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /moaz-academy/library/
 
 Sitemap: https://moazkalaf388-sys.github.io/moaz-academy/sitemap.xml

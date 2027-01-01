@@ -1,32 +1,3 @@
 {
-  "rows": [
-    {
-      "grade": "p1",
-      "section": "reviews",
-      "title": "مذكرة المراجعة النهائية - أولى إعدادي",
-      "body": "",
-      "url": "https://drive.google.com/file/d/1IfHBAu2zUemJOTOk6JCeJYQC2oFpWQAe/view?usp=sharing"
-    },
-    {
-      "grade": "p2",
-      "section": "reviews",
-      "title": "مذكرة المراجعة النهائية - تانية إعدادي",
-      "body": "",
-      "url": "https://drive.google.com/file/d/1p8PRPBJVkzL2nUiGDIsAW4g-cMh4ptdV/view?usp=sharing"
-    },
-    {
-      "grade": "p3",
-      "section": "reviews",
-      "title": "مذكرة المراجعة النهائية - تالتة إعدادي",
-      "body": "",
-      "url": "https://drive.google.com/file/d/1lAJzvZwaTL4sW4y26WIideWSFyPdBbiT/view?usp=sharing"
-    },
-    {
-      "grade": "s1",
-      "section": "reviews",
-      "title": "مذكرة المراجعة النهائية - أولى ثانوي",
-      "body": "",
-      "url": "https://drive.google.com/file/d/1sz80M90Z3L0Y353SKpgRCsxluGd-oxTX/view?usp=sharing"
-    }
-  ]
+  "rows": []
 }

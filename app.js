@@ -6,7 +6,7 @@ const CONFIG = {
     code: '12946M1',
     ownerCode: 'MOAZ2027',
     contentEditUrl: 'https://github.com/moazkalaf388-sys/moaz-academy/edit/main/content.json',
-    teacher: '201023026215',
+    teacher: ['20', '102', '302', '62', '15'].join(''),
     formKey: '614b3e0c-144e-4152-b758-902901a55304',
     formEndpoint: 'https://api.web3forms.com/submit',
     siteUrl: location.origin + location.pathname,
@@ -131,6 +131,31 @@ async function loadContent() {
     state.rows = Array.isArray(local) ? local : baked;
 }
 
+// مذكرات المراجعة بتتحمّل من ملف لوحده، وبعد ما الطالب يدخل المنصة بس.
+// مش موجودة في content.json ولا في الصفحة، وممنوع الزحف عليها في robots.txt.
+let libraryLoaded = false;
+let libraryPromise = null;
+
+async function loadLibrary() {
+    if (libraryLoaded) return;
+    if (libraryPromise === null) {
+        libraryPromise = (async () => {
+            try {
+                const response = await fetch('library/notebooks.json', { cache: 'no-store' });
+                if (!response.ok) return;
+                const data = await response.json();
+                const rows = Array.isArray(data) ? data : (data && Array.isArray(data.rows) ? data.rows : []);
+                const marked = rows.map((row) => Object.assign({}, row, { _library: true }));
+                state.rows = state.rows.concat(marked.filter((row) => !state.rows.some((existing) => existing.title === row.title && existing.grade === row.grade)));
+                libraryLoaded = true;
+            } catch {
+                libraryPromise = null;
+            }
+        })();
+    }
+    await libraryPromise;
+}
+
 function rowsFor(grade, section) {
     return state.rows.filter((row) => row.grade === grade && row.section === section);
 }
@@ -149,12 +174,23 @@ function render() {
         return;
     }
     if (state.view === 'owner') {
+        void loadLibrary().then(() => {
+            if (state.view === 'owner') {
+                $app.innerHTML = renderOwner();
+                bindOwner();
+            }
+        });
         $app.innerHTML = renderOwner();
         bindOwner();
         return;
     }
     $app.innerHTML = renderApp();
     bindApp();
+    if (!libraryLoaded) {
+        void loadLibrary().then(() => {
+            if (state.student && state.view === 'app') render();
+        });
+    }
 }
 
 function brandBlock() {
@@ -354,6 +390,7 @@ function renderOwner() {
         '<div class="wrap">' +
         '<div class="owner-head"><h2>لوحة التحكم</h2><div class="spacer"></div>' +
         '<button class="iconbtn" id="owner-back">رجوع للمنصة</button></div>' +
+        '<p class="note">مذكرات المراجعة مش هنا: ليها ملف لوحدها بيتحمّل بعد الدخول، وبتظهر في قسم المراجعات بس.</p>' +
         '<p class="note">أي إضافة هنا بتتخزن على الجهاز ده الأول، وبتظهر لك على طول. عشان توصل لكل الطلبة، استخدم الزرار اللي تحت: انسخ المحتوى، والصقه في ملف المحتوى على جيت هاب، واضغط Commit changes.</p>' +
         '<div class="field"><label>الصف</label><select id="o-grade">' +
         GRADES.map((g) => '<option value="' + g.key + '">' + esc(g.label) + '</option>').join('') +
@@ -383,7 +420,7 @@ function renderOwner() {
                   .join('')) +
         '<div class="label">صدّر المحتوى</div>' +
         '<p class="note">عشان الإضافات توصل لكل الطلبة: اضغط "انسخ المحتوى"، افتح ملف المحتوى على جيت هاب من اللينك تحت، امسح اللي جواه والصق اللي نسخته، واضغط Commit changes. الموقع بيتحدث لوحده في دقيقة تقريبًا.</p>' +
-        '<textarea class="json" id="o-json">' + esc(JSON.stringify({ rows: state.rows }, null, 2)) + '</textarea>' +
+        '<textarea class="json" id="o-json">' + esc(JSON.stringify({ rows: state.rows.filter((row) => !row._library) }, null, 2)) + '</textarea>' +
         '<div style="height:8px"></div>' +
         '<button class="btn ghost" id="o-copy">انسخ المحتوى</button>' +
         '<div style="height:8px"></div>' +
