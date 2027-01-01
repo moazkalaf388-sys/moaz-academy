@@ -354,7 +354,7 @@ function renderOwner() {
         '<div class="wrap">' +
         '<div class="owner-head"><h2>لوحة التحكم</h2><div class="spacer"></div>' +
         '<button class="iconbtn" id="owner-back">رجوع للمنصة</button></div>' +
-        '<p class="note">أي إضافة هنا بتتخزن على الجهاز ده بس. عشان تظهر لكل الطلبة، اضغط "صدّر المحتوى" وابعت الملف للمستر وهو اللي هيرفعه للمنصة.</p>' +
+        '<p class="note">أي إضافة هنا بتتخزن على الجهاز ده الأول، وبتظهر لك على طول. عشان توصل لكل الطلبة، استخدم الزرار اللي تحت: انسخ المحتوى، والصقه في ملف المحتوى على جيت هاب، واضغط Commit changes.</p>' +
         '<div class="field"><label>الصف</label><select id="o-grade">' +
         GRADES.map((g) => '<option value="' + g.key + '">' + esc(g.label) + '</option>').join('') +
         '</select></div>' +
