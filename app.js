@@ -277,6 +277,7 @@ function renderApp() {
     const rows = rowsFor(grade, section);
     let body;
     if (section === 'lessons') body = renderLessons(rows);
+    else if (section === 'exam') body = '<div id="qz">' + (typeof qzHtml === 'function' ? qzHtml() : '') + '</div>' + rows.map((row) => renderRow(row)).join('');
     else if (rows.length === 0) body = '<div class="empty">' + esc((SECTIONS.find((s) => s.key === section) || {}).empty || '') + '</div>';
     else body = rows.map((row) => renderRow(row)).join('');
 
@@ -525,6 +526,7 @@ function bindWelcome() {
 }
 
 function bindApp() {
+    if (typeof qzBind === 'function' && document.getElementById('qz')) qzBind();
     document.querySelectorAll('[data-grade]').forEach((button) => {
         button.addEventListener('click', () => {
             state.grade = button.getAttribute('data-grade');

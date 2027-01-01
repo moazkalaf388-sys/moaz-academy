@@ -512,3 +512,35 @@ textarea.json {
     margin: 10px 0 4px;
     background: var(--bg);
 }
+
+/* ---------- الامتحان التفاعلي ---------- */
+.qz-card{background:#fff;border:1px solid #e6e1d8;border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.qz-head{position:relative;border-bottom:1px solid #efe9e0;padding-bottom:10px;margin-bottom:12px}
+.qz-title{font-size:19px;font-weight:700;color:#3d3733}
+.qz-sub{font-size:13px;color:#7d746c;margin-top:2px}
+.qz-clock{position:absolute;left:0;top:0;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#4f8b7d;background:#eef6f3;border-radius:12px;padding:4px 12px}
+.qz-timer-low{color:#b4483c;background:#fbeeec}
+.qz-lead{font-size:15px;color:#4a433e;line-height:1.8;margin:0 0 8px}
+.qz-note{font-size:12.5px;color:#8a8179;line-height:1.7;margin:8px 0 0}
+.qz-sec{margin:0 0 14px}
+.qz-sec-title{font-size:15px;font-weight:700;color:#3d3733;margin:14px 0 8px}
+.qz-sec-title span{font-weight:400;color:#8a8179;font-size:12.5px}
+.qz-q{padding:8px 0;border-bottom:1px dashed #f0ebe3}
+.qz-q:last-child{border-bottom:0}
+.qz-qtext{font-size:14.5px;color:#3d3733;line-height:1.8;margin-bottom:6px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qz-opts-row{grid-template-columns:auto auto;justify-content:start;gap:18px}
+.qz-opt{display:flex;align-items:center;gap:6px;font-size:14px;color:#4a433e;background:#faf8f4;border:1px solid #eee8df;border-radius:12px;padding:8px 10px;cursor:pointer}
+.qz-opt input{accent-color:#4f8b7d}
+.qz-input{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid #e2dbd1;border-radius:12px;background:#fdfcfa;color:#3d3733}
+.qz-textarea{resize:vertical;line-height:1.7}
+.qz-select{width:100%;font-family:inherit;font-size:14px;padding:10px 12px;border:1px solid #e2dbd1;border-radius:12px;background:#fdfcfa;color:#3d3733}
+.qz-done{font-size:13px;color:#4f8b7d;font-weight:700}
+.qz-score{font-size:34px;font-weight:800;color:#3d3733;margin:4px 0}
+.qz-ans{font-size:14px;line-height:1.9;color:#4a433e}
+.qz-ans.ok{color:#2f7a5f}
+.qz-ans.bad{color:#b4483c}
+.qz-yours{color:#8a8179;font-size:13px}
+.qz-essay{padding:8px 0;border-bottom:1px dashed #f0ebe3}
+.qz-model{font-size:13.5px;color:#4a433e;line-height:1.9;background:#f7f4ee;border-radius:12px;padding:8px 10px;margin-top:6px}
+@media(max-width:520px){.qz-opts{grid-template-columns:1fr}.qz-clock{position:static;display:inline-block;margin-top:8px}}
