@@ -89,7 +89,7 @@ function wa(text) {
 
 function studentLink(student) {
     const base = CONFIG.siteUrl.split('?')[0].split('#')[0];
-    return base + '?student=' + student.phone + (student.name ? '&name=' + encodeURIComponent(student.name) : '');
+    return base + '?student=' + student.phone;
 }
 
 function gradeLabel(key) {
@@ -475,6 +475,14 @@ function bindApp() {
             render();
         });
     });
+    const activeChip = document.querySelector('.chip[aria-pressed="true"]');
+    if (activeChip && activeChip.scrollIntoView) {
+        try {
+            activeChip.scrollIntoView({ inline: 'center', block: 'nearest' });
+        } catch {
+            /* المتصفح مش بيدعم الخيارات دي */
+        }
+    }
     document.querySelectorAll('[data-section]').forEach((button) => {
         button.addEventListener('click', () => {
             state.section = button.getAttribute('data-section');
