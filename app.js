@@ -61,6 +61,7 @@ const store = {
 };
 
 const state = {
+    prefill: null,
     rows: [],
     student: null,
     grade: store.get(K.grade, 'p1'),
@@ -213,8 +214,8 @@ function renderGate() {
         '<h1>تسجيل الدخول</h1>' +
         '<p class="lead">اكتب اسمك ورقم تليفونك، وحط كود الدخول اللي خدته من مستر معاذ.</p>' +
         '<form id="gate-form" novalidate>' +
-        '<div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" /></div>' +
-        '<div class="field"><label for="f-phone">رقم التليفون</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" /></div>' +
+        '<div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" value="' + esc(state.prefill && state.prefill.name ? state.prefill.name : '') + '" /></div>' +
+        '<div class="field"><label for="f-phone">رقم التليفون</label><input id="f-phone" name="phone" inputmode="tel" autocomplete="tel" value="' + esc(state.prefill && state.prefill.phone ? state.prefill.phone : '') + '" /></div>' +
         '<div class="field"><label for="f-code">كود الدخول</label><input id="f-code" name="code" autocapitalize="characters" /></div>' +
         (state.error ? '<p class="msg bad">' + esc(state.error) + '</p>' : '') +
         '<button class="btn" type="submit" id="gate-submit">' +
@@ -248,7 +249,7 @@ function renderWelcome() {
         '<button class="btn" id="enter" ' + (done ? '' : 'disabled') + '>ادخل المنصة</button>' +
         '<div class="linkcard">' +
         '<p class="t">احفظ لينك الدخول بتاعك</p>' +
-        '<p class="s">لو قفلت المنصة ورجعت تاني من نفس الجهاز، هيدخلك على طول. ولو فتحت اللينك ده من أي موبايل، هيدخلك من غير تسجيل.</p>' +
+        '<p class="s">لو قفلت المنصة ورجعت تاني من نفس الجهاز، هيدخلك على طول. ولو فتحت اللينك ده من موبايل تاني، هيفتحلك صفحة الدخول واسمك ورقمك جاهزين، وتكتب كود الدخول بس.</p>' +
         '<code id="mylink">' + esc(link) + '</code>' +
         '<div class="row">' +
         '<button class="btn plain" id="copy">انسخ اللينك</button>' +
@@ -652,19 +653,14 @@ function readLinkStudent() {
 
 async function start() {
     await loadContent();
+    // لينك الطالب بقى بيفتح صفحة التسجيل وبيحط اسمه ورقمه جاهزين بس، ومش بيدخل من غير كود الدخول.
     const fromLink = readLinkStudent();
-    if (fromLink) {
-        state.student = fromLink;
+    if (fromLink) state.prefill = fromLink;
+    const saved = store.get(K.student, null);
+    if (saved && saved.name && saved.phone) {
+        state.student = saved;
         state.sendState = 'done';
-        store.set(K.student, { name: fromLink.name, phone: fromLink.phone, sent: true });
         state.view = 'app';
-    } else {
-        const saved = store.get(K.student, null);
-        if (saved && saved.name && saved.phone) {
-            state.student = saved;
-            state.sendState = 'done';
-            state.view = 'app';
-        }
     }
     render();
 }
